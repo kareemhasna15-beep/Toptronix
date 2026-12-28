@@ -25,7 +25,7 @@ Static website for the lubricant brand TOPRONIX XTRON. Plain HTML, CSS and JavaS
 - Product data comes only from `source/data/topronix-products.json`. Never invent, round or complete a specification, article number, pack size or lab value.
 - No claim without proof: the ISO 17025 laboratory stays hidden until its switch in `source/settings/site.js` is on. The owner switched on ISO 9001/14001 and the hologram on 28 December 2026.
 - Official approvals of carmakers: only through `approvals` in `source/settings/site.js`, and only with the letter for the TOPRONIX product. An approval of the maker's own brand does not count. Until then the home page says which specifications the oils are made for.
-- Page 4 of the online catalog (`flipbook/004.webp` and `docs/topronix-catalog.pdf`) leaves these claims out as well. Keep it that way until the maker confirms them.
+- Page 4 of the online catalog (`flipbook/004` and `docs/topronix-catalog.pdf`) leaves out the laboratory claim. Keep it that way until the maker confirms it.
 - Say "specifications" and "recommended use", never "approved by".
 - Never write the manufacturer's own brand or product line names, and never "Toptronix". The brand is spelled TOPRONIX. The test checks this (further names: `source/test/private-names.txt`, not in git).
 - `properties_on_hold` in the data marks lab values that are wrong in the source (5W-30 SP has the values of a coolant). Do not show them. When the maker sends the right ones, fill `properties` and run `python source/tools/datasheets.py`.

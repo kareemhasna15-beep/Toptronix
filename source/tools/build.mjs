@@ -11,6 +11,8 @@ const nSheets = P.filter(p => p.properties.length).length;
 const T = JSON.parse(JSON.stringify(T0).replaceAll('{sheets}', nSheets).replaceAll('{products}', P.length).replaceAll('{articles}', P.flatMap(p => p.packs).filter(k => k.art_no).length));
 export const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const CLIP = fs.readFileSync(path.join(ROOT, 'data/label-window.svg'), 'utf8').replace('width="0" height="0"', 'width="0" height="0" style="position:absolute" aria-hidden="true"').trim(); // the shape of the label window
+/* style and script files carry a version, so that nobody sees a new page with an old style from the browser's memory */
+export const ver = f => { const t = files.get(f) ?? (fs.existsSync(path.join(OUT, f)) ? fs.readFileSync(path.join(OUT, f)) : ''); return f + '?v=' + crypto.createHash('md5').update(t).digest('hex').slice(0, 8); };
 const has = v => Array.isArray(v) ? v.length > 0 : v != null && String(v).trim() !== '';
 const plain = s => s.replace(/<[^>]+>/g, '');
 const todo = t => DRAFT ? `<span class="todo">To be filled in: ${esc(t)}</span>` : '';
@@ -79,7 +81,7 @@ ${file === 'index.html' && has(S.googleVerification) ? `<meta name="google-site-
 <link rel="apple-touch-icon" href="${r}assets/brand/icon-180.png">
 <link rel="preload" href="${r}assets/fonts/barlow-condensed-latin-700-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${r}assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${r}assets/site.css">${fonts ? `<style>:root{${fonts}}</style>` : ''}
+<link rel="stylesheet" href="${r}${ver('assets/site.css')}">${fonts ? `<style>:root{${fonts}}</style>` : ''}
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n` : ''}</head>
 <body data-root="${r}"${cls ? ` class="${cls}"` : ''}>
 <a class="skip" href="#main">Skip to content</a>
@@ -96,7 +98,7 @@ ${body(r)}
 <div><h2>Engine oil</h2><ul class="c2">${IDX.visc.map(v => `<li><a href="${r}${v.file}">${v.v}</a></li>`).join('')}</ul></div>
 <div><h2>Oil Finder</h2><ul>${['mercedes-benz', 'bmw', 'volkswagen-audi', 'porsche', 'ford'].map(id => IDX.makers.find(m => m.id === id)).map(m => `<li><a href="${r}${m.file}">Oil for ${esc(m.name)}</a></li>`).join('')}<li><a href="${r}oil-finder.html">All makers</a></li></ul></div></div></div>
 <div class="lg"><ul class="in">${LEGAL.map(([n, h]) => `<li><a href="${r}${h}">${n}</a></li>`).join('')}</ul></div></footer>
-<script src="${r}assets/js/site.js" defer></script>${js.map(j => `\n<script src="${r}assets/js/${j}.js" defer></script>`).join('')}
+<script src="${r}${ver('assets/js/site.js')}" defer></script>${js.map(j => `\n<script src="${r}${ver(`assets/js/${j}.js`)}" defer></script>`).join('')}
 </body>
 </html>
 `);
@@ -113,7 +115,7 @@ const top = (r, n, alt, h, p, o = {}) => wide(r, n, alt, `<h1>${h}</h1>${ps(p)}$
 const win = (r, n, alt, { flip, ratio = '3/2' } = {}) => `<div class="win${flip ? ' flip' : ''}" style="--r:${ratio}">${img(r, n, alt, '(max-width:1000px) 60vw, 46vw')}</div>`;
 const dl = a => `<dl class="dl">${a.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
 const NPAGES = fs.readdirSync(path.join(OUT, 'flipbook')).filter(f => f.endsWith('.webp')).length;
-const book = r => `<div class="book" data-book="${NPAGES}"><button class="ar p" type="button" hidden>Previous pages</button><div class="st-host"><button class="cover" type="button"><img src="${r}flipbook/001.webp" width="1000" height="1414" alt="Cover of the TOPRONIX XTRON product range 2027" loading="lazy"><span class="vh">Open the catalog</span></button></div><button class="ar n" type="button">Next pages</button>
+const book = r => `<div class="book" data-book="${NPAGES}"><button class="ar p" type="button" hidden>Previous pages</button><div class="st-host"><button class="cover" type="button"><picture><source type="image/avif" srcset="${r}flipbook/001.avif"><img src="${r}flipbook/001.webp" width="1000" height="1414" alt="Cover of the TOPRONIX XTRON product range 2027" loading="lazy" decoding="async"></picture><span class="vh">Open the catalog</span></button></div><button class="ar n" type="button">Next pages</button>
 <div class="bar"><output>1 / ${NPAGES}</output><button type="button" data-a="full">Full screen</button><a href="${r}docs/topronix-catalog.pdf" download>Download PDF</a></div></div>`;
 const PHOTO = { 'hybrid-engine-oil': 'Hybrid car charging on a city street', 'car-engine-oil': 'Racing car on a track', 'heavy-duty-engine-oil': 'Truck on a country road', 'two-wheeler-oil': 'Motorcycle on a mountain road', 'marine-outboard-oil': 'Motor boat with outboard engine', 'gear-oil': 'Gear wheels on a steel table', 'automatic-transmission-fluid': 'Automatic transmission, cut open', 'special-fluids': 'All-wheel-drive car on a muddy forest track', 'agricultural-oil': 'Tractor working in a field', 'hydraulic-oil': 'Excavator on a building site', 'brake-fluid': 'Wheel with brake disc and red caliper', 'coolant-fluid': 'Car on a road in deep winter', 'additives-for-cars': 'Engine, cut open to show the pistons', 'care-products': 'Black car being polished by hand' };
 const POS = { hybrid: 32, car: 24, truck: 28, moto: 38, marine: 32, gear: 34, atf: 36, 'special-fluids': 62, agri: 34, hydraulic: 55, brake: 32, coolant: 30, additives: 38, care: 30 };
@@ -260,7 +262,7 @@ const spec = (r, a) => `<ul class="tags">${a.map(x => `<li><a href="${r}catalog.
 /* title and description of a product for the search result: name, kind of oil, first specifications */
 const KIND = { 'hybrid-engine-oil': 'hybrid engine oil', 'car-engine-oil': 'engine oil', 'heavy-duty-engine-oil': 'truck engine oil', 'two-wheeler-oil': 'motorcycle oil', 'marine-outboard-oil': 'outboard engine oil', 'gear-oil': 'gear oil', 'automatic-transmission-fluid': 'transmission fluid', 'special-fluids': 'fluid', 'agricultural-oil': 'tractor oil', 'hydraulic-oil': 'hydraulic oil', 'brake-fluid': 'brake fluid', 'coolant-fluid': 'coolant', 'additives-for-cars': 'car additive', 'care-products': 'car care' };
 const pname = p => { const n = p.name.replace(/^(HYBRID|HYDRAULIC|GEAR|BRAKE FLUID|COOLANT|ADDITIVE|CARE|AGRI|MOTO|MARINE) /, ''), t = /^(additives|care|special)/.test(p.section) && !/^CHF/.test(n) ? n.split(' ').map(w => w[0] + w.slice(1).toLowerCase()).join(' ') : n; return `${t} ${KIND[p.section]}`.replace(/fluid fluid$/i, 'fluid'); };
-const listed = p => uniq([...p.specifications, ...p.recommended_use].map(x => x.replace(/\s*\/\s*/g, '/')).filter(x => x.length < 24)), first = p => { const L = listed(p), m = L.filter(x => /^(MB \d|VW \d|BMW L|Porsche [AC]|dexos|MAN )/i.test(x)); return uniq([...m.filter(x => /504|507|229\.5|Longlife-04|dexos2|228/.test(x)), ...m, ...L]); };
+const listed = p => uniq([...p.specifications, ...p.recommended_use].map(x => x.replace(/\s*\/\s*/g, '/')).filter(x => x.length < 24)), first = p => { const L = listed(p), m = L.filter(x => /^(MB \d|VW \d|BMW L|Porsche [AC]|dexos|MAN |DIN 5152)/i.test(x)); return uniq([...m.filter(x => /504|507|229\.5|Longlife-04|dexos2|228/.test(x)), ...m, ...L]); };
 const ptitle = p => { const t = pname(p), a = []; for (const x of first(p)) if (a.length < 3 && /\d/.test(x) && `${t}: ${[...a, x].join(', ')} | TOPRONIX`.length <= 62) a.push(x); const e = a.length ? ': ' + a.join(', ') : ' made in Germany'; return `${t}${`${t}${e} | TOPRONIX`.length > 66 ? '' : e} | TOPRONIX`; };
 const pdesc = p => { const z = uniq(p.packs.map(k => packSize(k.pack))).filter(x => /\d/.test(x)), a = /^(additives|care)/.test(p.section) ? KIND[p.section] : sentence(p).replace(/\.$/, ''), sp = first(p).slice(0, 4).join(', '); let d = `TOPRONIX XTRON ${p.name}: ${a[0].toLowerCase() + a.slice(1)}, made in Germany.`; for (const x of [sp && ` Recommended for ${sp}.`, z.length && ` Packs: ${z.join(', ')}.`, hasSheet(p) && ' Data sheet as PDF.']) if (x && (d + x).length <= 160) d += x; return d; };
 for (const p of P) {
@@ -305,7 +307,7 @@ if (SITE) shown.set(DC, old('', 'lineup'));
 { let d = ''; for (const ds of Object.values(W.dots)) for (const [x, y] of ds) d += `M${x} ${y}h0`; files.set('assets/brand/world.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W.w} ${W.h}"><path d="${d}" fill="none" stroke="#8A929B" stroke-width="6" stroke-linecap="round"/></svg>\n`); }
 files.set('robots.txt', `User-agent: *\nAllow: /\n${has(S.siteUrl) ? `Sitemap: ${S.siteUrl.replace(/\/$/, '')}/sitemap.xml\n` : ''}`);
 
-digitalCatalog({ D, T, esc, sentence, type, hasSheet, sheetPath, dim, book, cphoto, PHOTO, POS, files, NPAGES, PX, img, url: SITE ? addr(DC) : '', share: SITE + '/assets/brand/share.jpg' });
+digitalCatalog({ D, T, esc, sentence, type, hasSheet, sheetPath, dim, book, cphoto, PHOTO, POS, files, NPAGES, PX, img, ver, url: SITE ? addr(DC) : '', share: SITE + '/assets/brand/share.jpg' });
 /* sitemap: every page with its picture and the day it last changed (kept in data/lastmod.json) */
 if (SITE) {
   const LM = path.join(ROOT, 'data/lastmod.json'), was = fs.existsSync(LM) ? JSON.parse(fs.readFileSync(LM, 'utf8')) : {}, now = {};

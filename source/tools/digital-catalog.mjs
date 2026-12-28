@@ -2,7 +2,7 @@
    index.html is the frame. app.js shows the 14 groups and 143 products from data.js.
    Look: assets/site.css like the website, turned dark by catalog.css. */
 const ORDER = ['car-engine-oil', 'hybrid-engine-oil', 'heavy-duty-engine-oil', 'two-wheeler-oil', 'marine-outboard-oil', 'agricultural-oil', 'gear-oil', 'automatic-transmission-fluid', 'special-fluids', 'coolant-fluid', 'brake-fluid', 'additives-for-cars', 'care-products', 'hydraulic-oil'];
-export function digitalCatalog({ D, T, esc, sentence, type, hasSheet, sheetPath, dim, book, cphoto, PHOTO, POS, files, NPAGES, PX, img: photo, url, share }) {
+export function digitalCatalog({ D, T, esc, sentence, type, hasSheet, sheetPath, dim, book, cphoto, PHOTO, POS, files, NPAGES, PX, img: photo, ver, url, share }) {
   const sec = Object.fromEntries(D.sections.map(c => [c.slug, c])), C = ORDER.map(s => sec[s]);
   if (C.length !== D.sections.length || C.some(c => !c)) throw new Error('digital catalog: a product group is missing in ORDER');
   const img = im => [im.file.replace('packs/', ''), im.size, im.shape, ...dim('assets/' + im.file)];
@@ -23,8 +23,8 @@ ${url ? `<link rel="canonical" href="${url}">\n<meta property="og:url" content="
 <meta name="theme-color" content="#0B0A0B">
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <link rel="icon" href="../assets/brand/icon-192.png" type="image/png" sizes="192x192">
-<link rel="stylesheet" href="../assets/site.css">
-<link rel="stylesheet" href="catalog.css">
+<link rel="stylesheet" href="../${ver('assets/site.css')}">
+<link rel="stylesheet" href="${ver('digital-catalog/catalog.css').slice(16)}">
 </head>
 <body data-root="../">
 <a class="skip" href="#main">Skip to content</a>
@@ -39,10 +39,10 @@ ${url ? `<link rel="canonical" href="${url}">\n<meta property="og:url" content="
 <section id="view" hidden tabindex="-1"></section>
 </main>
 <noscript><p class="in">The digital catalog needs JavaScript. The same products are on the <a href="../catalog.html">TOPRONIX website</a>.</p></noscript>
-<script>window.TXV={q:'',run:{},page:(im,i)=>{im.src='../flipbook/'+String(i+1).padStart(3,'0')+'.webp'}}</script>
-${['minisearch', 'data', 'search', 'page-flip', 'book'].map(j => `<script src="../assets/js/${j}.js"></script>`).join('\n')}
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script>window.TXV={q:'',run:{}}</script>
+${['minisearch', 'data', 'search', 'page-flip', 'book'].map(j => `<script src="../${ver(`assets/js/${j}.js`)}"></script>`).join('\n')}
+<script src="${ver('digital-catalog/data.js').slice(16)}"></script>
+<script src="${ver('digital-catalog/app.js').slice(16)}"></script>
 </body>
 </html>
 `);
