@@ -1,6 +1,29 @@
 /* Menu, sticky header, enlarged pictures, video, forms, country tabs */
 (() => {
   const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
+  /* pictures: the browser would start them only when they come into view. Here the next screens load early, then the rest one after the other. */
+  const wait = $$('img[loading=lazy]'), save = navigator.connection && navigator.connection.saveData;
+  if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.loading = 'eager'; io.unobserve(e.target); } }), { rootMargin: '1400px 0px' }); wait.forEach(i => io.observe(i)); }
+  if (!save) addEventListener('load', () => { const q = wait.slice(0, 60), next = () => { const i = q.shift(); if (!i) return; if (i.complete && i.naturalWidth) return next(); i.addEventListener('load', next, { once: true }); i.addEventListener('error', next, { once: true }); i.loading = 'eager'; }; next(); next(); next(); });
+
+  /* parts marked data-in appear one by one while the visitor scrolls, each as soon as its picture is there */
+  const parts = $$('[data-in]');
+  if (parts.length) {
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion:reduce)').matches) document.documentElement.classList.remove('js');
+    else {
+      let last = 0;
+      const show = e => { const t = performance.now(), at = Math.max(t, last + 90); last = Math.min(at, t + 720); setTimeout(() => e.classList.add('on'), at - t); };
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (!e.isIntersecting && e.boundingClientRect.top > 0) return;
+        io.unobserve(e.target); const im = $('img', e.target);
+        if (e.boundingClientRect.bottom < 0) return void e.target.classList.add('on');
+        if (!im || (im.complete && im.naturalWidth)) return show(e.target);
+        let done = false; const go = () => { if (!done) { done = true; show(e.target); } }; im.loading = 'eager'; im.addEventListener('load', go, { once: true }); im.addEventListener('error', go, { once: true }); setTimeout(go, 900);
+      }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
+      parts.forEach(p => io.observe(p));
+    }
+  }
+
   const burger = $('.burger');
   burger.addEventListener('click', () => { const o = document.body.classList.toggle('open'); burger.setAttribute('aria-expanded', o); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('open')) { document.body.classList.remove('open'); burger.setAttribute('aria-expanded', false); burger.focus(); } });

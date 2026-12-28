@@ -9,6 +9,9 @@ export default {
      Needed for Google (sitemap and page addresses). */
   siteUrl: "https://kareemhasna15-beep.github.io/Toptronix",
 
+  /* Google Search Console: the code from the "HTML tag" method, only the part inside content="..." */
+  googleVerification: "",
+
   /* Contact details: shown in the footer and on the Contact page.
      Email and WhatsApp also switch on the buttons under the forms. */
   contact: {
@@ -37,12 +40,17 @@ export default {
   /* { name: "...", role: "...", phone: "", email: "" } */
   contactPersons: [],
 
-  /* Set to true only when you have the proof (certificate, confirmation from the manufacturer) */
+  /* Set to true only when you have the proof (certificate, confirmation from the manufacturer).
+     ISO 9001 / 14001 and the hologram were switched on by the owner on 28 December 2026. */
   confirmed: {
-    iso9001and14001: false,
+    iso9001and14001: true,
     iso17025lab: false,
-    securityHologram: false,
+    securityHologram: true,
   },
+
+  /* Official approvals of the carmakers. Write one in only when you have the letter for the TOPRONIX product,
+     e.g. "mercedes-benz": ["MB-Approval 229.5 for XTRON 5W-40"]. It then appears in gold on the home page. */
+  approvals: { "mercedes-benz": [], "bmw": [], "volkswagen-audi": [], "porsche": [] },
 
   /* Address of the Olyslager oil finder, if you subscribe to it. It then appears on the Oil Finder page. */
   olyslagerUrl: "",

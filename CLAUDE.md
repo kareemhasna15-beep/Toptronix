@@ -14,13 +14,17 @@ Static website for the lubricant brand TOPRONIX XTRON. Plain HTML, CSS and JavaS
 | Contact, company, partners, news | `source/settings/site.js` (the owner fills this in) |
 | All page text | `source/settings/text.js` |
 | Page layouts | `source/tools/build.mjs` |
+| Home page | `source/tools/home.mjs` |
+| Pages per viscosity, maker, specification (`oil/`) | `source/tools/oil-pages.mjs` |
 | Look | `assets/site.css` |
+| Original photos | `source/pictures/`, made into `assets/img/` by `python source/tools/pictures.py` |
 | Digital catalog, a page of its own | `source/tools/digital-catalog.mjs`, `digital-catalog/app.js` and `catalog.css` |
 | Products | `source/data/topronix-products.json` |
 
 ## Facts
 - Product data comes only from `source/data/topronix-products.json`. Never invent, round or complete a specification, article number, pack size or lab value.
-- No claim without proof: ISO 9001 and 14001, the ISO 17025 laboratory and the hologram stay hidden until the switches in `source/settings/site.js` are on.
+- No claim without proof: the ISO 17025 laboratory stays hidden until its switch in `source/settings/site.js` is on. The owner switched on ISO 9001/14001 and the hologram on 28 December 2026.
+- Official approvals of carmakers: only through `approvals` in `source/settings/site.js`, and only with the letter for the TOPRONIX product. An approval of the maker's own brand does not count. Until then the home page says which specifications the oils are made for.
 - Page 4 of the online catalog (`flipbook/004.webp` and `docs/topronix-catalog.pdf`) leaves these claims out as well. Keep it that way until the maker confirms them.
 - Say "specifications" and "recommended use", never "approved by".
 - Never write the manufacturer's own brand or product line names, and never "Toptronix". The brand is spelled TOPRONIX. The test checks this (further names: `source/test/private-names.txt`, not in git).
@@ -30,8 +34,11 @@ Static website for the lubricant brand TOPRONIX XTRON. Plain HTML, CSS and JavaS
 ## Design
 The owner wants it bold and full of pictures. He rejected a plain white "data sheet" version, so do not strip the pictures out again.
 
-**Website** (`assets/site.css`): black header with the red and gold stripe, light grey pages, dark bands in between.
-- First screen: the grey packs in front of the pressed grid, with the black label plate on the left.
+**Home page**: dark, in the order the owner asked for: first screen with the packs between the vehicles, about, highlights (two packs with three details, five close-ups, round badges, carmakers in slanted gold frames), Oil Finder, products, viscosities, catalog, questions, partners, footer with the logo between two gold lines.
+- Everything marked `data-in` appears one by one while scrolling. Never hide the first screen this way.
+- Headings centred, with the short red and gold stripe under them.
+
+**Other pages** (`assets/site.css`): black header with the red and gold stripe, light grey pages, dark bands in between.
 - Wide dark photos with the text on their quiet side (`wide()` in `source/tools/build.mjs`), photos in the shape of the label window (`win()`), slanted photo tiles for the 14 product groups.
 - Headings: Barlow Condensed bold italic, capitals, one weight and one colour. Product names italic.
 - Colours: light `#E4E6E8`, graphite `#1D1F22`, black `#0B0A0B`, label gold `#C9A04A` for thin edges, `#F0D48C` for the current menu item. Red only for hover and warnings.
@@ -39,14 +46,14 @@ The owner wants it bold and full of pictures. He rejected a plain white "data sh
 **Digital catalog** (`digital-catalog/`): the same style in dark (`catalog.css`), with car, truck and machine photos. It is a page of its own and opens from the white button in the menu.
 
 ### Do not bring these back
-- Headings with one word in another weight or colour, gradient lines under headings
-- Rows of round icons, number counters, badges, testimonials
+- Headings with one word in another weight or colour
+- Number counters, star ratings, testimonials
 - Buttons with a cut-off corner, big drop shadows, cards inside cards
-- A photo beside a carmaker's name that has nothing to do with that maker
 - Packs in any colour but grey, gold oil splashes in the background
 
 ### New pictures
-Photorealistic, dark or evening light, no logos, no text, no licence plates, empty space on the left for the text. Save as WebP: `name-1400.webp` and `name-2400.webp`, plus `name-m-900.webp` for phones.
+Photorealistic, dark or evening light, no carmaker logos, no text, no licence plates. Put the original into `source/pictures/` (`name.jpg`, and `name-m.jpg` for a phone version), run `pictures.py`, then use `img(r, 'name', alt, sizes)`.
+Every pack picture carries the TOPRONIX hologram on its label. New ones get it from `source/tools/hologram.py`, once per picture.
 
 ## Search engines
 - `siteUrl` in `source/settings/site.js` holds the web address. Change it when the site gets its own domain. From it the build writes `sitemap.xml` with pictures, the canonical addresses and the preview picture for shared links.

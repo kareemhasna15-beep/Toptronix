@@ -3,13 +3,13 @@
    {products}, {sheets} and {articles} are filled in from the product data. */
 export default {
   home: {
-    h1: "Lubricants made in Germany",
+    h1: "Motor oil and lubricants made in Germany",
     about: ["TOPRONIX is a lubricant brand. XTRON is its product series: engine oils, gear and transmission fluids, hydraulic and agricultural oils, brake fluid, coolant, additives and care products.", "The products are blended and filled in Germany. The range has {products} products with {articles} article numbers."],
-    pack: ["All XTRON packs are grey, from the 1 litre bottle to the 200 litre drum. The label tells the products apart: name, oil type and the specifications the oil is made for."],
-    callouts: [["Shoulder", "Grid pressed into the pack"], ["Label", "Name, oil type, specifications"], ["Base", "“Made in Germany” pressed into the pack"]],
-    specs: "Every carmaker sets its own oil specifications. These are the ones our products list most often. Choose one to see the products.",
+    pack: ["All XTRON packs are grey, from the 100 ml spray to the 200 litre drum. The label shows the name, the oil type and the specifications the oil is made for.", "The hologram on the label shows that the pack is an original."],
+    specs: "Every carmaker sets its own oil specifications. Choose yours to see the TOPRONIX oils that are made for it.",
     finder: "Look in your owner's manual for the oil specification and enter it here. You get every TOPRONIX product that lists it.",
     digital: ["{products} products from 0W-8 hybrid oil to HLP 220 hydraulic oil. Search by name, article number or specification, filter by viscosity and pack size, and open the data sheet."],
+    questions: ["How do I find the right oil for my vehicle?", "What do the numbers in 5W-40 mean?", "What is the difference between mineral, semi-synthetic and fully synthetic oil?", "Can I mix different oils?"],
     world: ["Our partners", "TOPRONIX is sold through importers and distributors. See who supplies your country."],
     worldEmpty: ["Our partners", "We are looking for importers and distributors who store and deliver the range in their own country."],
     partner: ["Become a sales partner", "You supply workshops, fleets or shops? Tell us your country and what you sell today."],
