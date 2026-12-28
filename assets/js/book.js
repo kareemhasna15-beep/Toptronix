@@ -2,7 +2,7 @@
 (() => { const run = () => {
   const el = document.querySelector('[data-book]'); if (!el) return;
   const R = document.body.dataset.root, N = +el.dataset.book, host = el.querySelector('.st-host'), out = el.querySelector('output'), prev = el.querySelector('.ar.p'), next = el.querySelector('.ar.n');
-  const src = i => `${R}flipbook/${String(i + 1).padStart(3, '0')}.avif`, put = (im, i) => { im.onerror = () => { im.onerror = null; im.src = src(i).replace('.avif', '.webp'); }; im.src = src(i); }; // WebP for browsers without AVIF let f, w = 0;
+  const src = i => `${R}flipbook/${String(i + 1).padStart(3, '0')}.avif`, put = (im, i) => { im.onerror = () => { im.onerror = null; im.src = src(i).replace('.avif', '.webp'); }; im.src = src(i); }; /* WebP for browsers without AVIF */ let f, w = 0;
   const label = i => { const one = f.getOrientation() === 'portrait', a = one || i % 2 || !i ? i + 1 : i; out.textContent = (one || a === 1 || a === N ? a : a + '–' + Math.min(N, a + 1)) + ' / ' + N; prev.hidden = i <= 0; next.hidden = i >= N - 1; el.querySelectorAll('.pg img').forEach((im, k) => { if (!im.src && Math.abs(k - i) < 7) window.TXV && TXV.page ? TXV.page(im, k) : put(im, k); }); };
   function start(at = 0) {
     const full = document.fullscreenElement === el, W = el.clientWidth - parseFloat(getComputedStyle(el).paddingLeft) * 2, H = full ? innerHeight - 90 : Math.max(420, Math.min(innerHeight - 170, 860));
