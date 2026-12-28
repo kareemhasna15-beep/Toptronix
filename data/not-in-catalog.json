@@ -1,0 +1,242 @@
+[
+ {
+  "id": "tpx-0042",
+  "name": "Heavy Duty 15W-40",
+  "category": "commercial"
+ },
+ {
+  "id": "tpx-0046",
+  "name": "Heavy Duty Longlife 75W-80 (Colorless)",
+  "category": "transmission"
+ },
+ {
+  "id": "tpx-0047",
+  "name": "Heavy Duty Longlife 75W-80",
+  "category": "transmission"
+ },
+ {
+  "id": "tpx-0088",
+  "name": "Heavy Duty Longlife 75W-80",
+  "category": "transmission"
+ },
+ {
+  "id": "tpx-0107",
+  "name": "ATF 7",
+  "category": "transmission"
+ },
+ {
+  "id": "tpx-0126",
+  "name": "Additive for ATF",
+  "category": "additive"
+ },
+ {
+  "id": "tpx-0127",
+  "name": "Additive for Diesel",
+  "category": "additive"
+ },
+ {
+  "id": "tpx-0128",
+  "name": "Additive for Engines",
+  "category": "additive"
+ },
+ {
+  "id": "tpx-0129",
+  "name": "Additive for Gasoline",
+  "category": "additive"
+ },
+ {
+  "id": "tpx-0130",
+  "name": "Super Care Indoor Spray",
+  "category": "care"
+ },
+ {
+  "id": "tpx-0131",
+  "name": "Super Care Engine Cleaner",
+  "category": "care"
+ },
+ {
+  "id": "tpx-0132",
+  "name": "Super Care Brake Cleaner",
+  "category": "care"
+ },
+ {
+  "id": "tpx-0133",
+  "name": "Super Care Cockpit Spray",
+  "category": "care"
+ },
+ {
+  "id": "tpx-0134",
+  "name": "Super Care Glass and Interior Cleaner",
+  "category": "care"
+ },
+ {
+  "id": "tpx-0135",
+  "name": "Super Care Upholstery Foam Cleaner",
+  "category": "care"
+ },
+ {
+  "id": "tpx-0136",
+  "name": "Super Care Wheel Cleaner",
+  "category": "care"
+ },
+ {
+  "id": "tpx-0137",
+  "name": "Super Care Tire Foam",
+  "category": "care"
+ },
+ {
+  "id": "tpx-0138",
+  "name": "Super Care De-Icer Spray",
+  "category": "care"
+ },
+ {
+  "id": "tpx-0146",
+  "name": "Engine Power 5W-30 C1/C2",
+  "category": "passenger"
+ },
+ {
+  "id": "tpx-0147",
+  "name": "Engine Power 5W-30 C3 (SN)",
+  "category": "passenger"
+ },
+ {
+  "id": "tpx-0149",
+  "name": "Engine Power 5W-30 MolyPlus",
+  "category": "passenger"
+ },
+ {
+  "id": "tpx-0150",
+  "name": "Heavy Duty 5W-30 FAV",
+  "category": "commercial"
+ },
+ {
+  "id": "tpx-0151",
+  "name": "HLP 32 Advance",
+  "category": "industrial"
+ },
+ {
+  "id": "tpx-0152",
+  "name": "Heavy Duty 10W-30",
+  "category": "commercial"
+ },
+ {
+  "id": "tpx-0153",
+  "name": "Engine Power 5W-40 MolyPlus",
+  "category": "passenger"
+ },
+ {
+  "id": "tpx-0154",
+  "name": "Engine Power 10W-40 MolyPlus",
+  "category": "passenger"
+ },
+ {
+  "id": "tpx-0155",
+  "name": "Racing Power 4T 10W-40 FHC",
+  "category": "motorcycle"
+ },
+ {
+  "id": "tpx-0157",
+  "name": "HLP 32 Premium",
+  "category": "industrial"
+ },
+ {
+  "id": "tpx-0158",
+  "name": "Heavy Duty 0W-20 FE",
+  "category": "commercial"
+ },
+ {
+  "id": "tpx-0160",
+  "name": "Gear Oil LS 80W-90",
+  "category": "transmission"
+ },
+ {
+  "id": "tpx-0161",
+  "name": "Agri Power UTTO CNH",
+  "category": "agri-marine"
+ },
+ {
+  "id": "tpx-0162",
+  "name": "C12evo Ready-Mix -36 °C",
+  "category": "coolant"
+ },
+ {
+  "id": "tpx-0163",
+  "name": "C11 Ready Mix -36°C",
+  "category": "coolant"
+ },
+ {
+  "id": "tpx-0166",
+  "name": "C11 Ready Mix -36°C Green",
+  "category": "coolant"
+ },
+ {
+  "id": "tpx-0167",
+  "name": "C12 Ready Mix -36°C",
+  "category": "coolant"
+ },
+ {
+  "id": "tpx-0174",
+  "name": "Engine Power 0W-20 MolyPlus",
+  "category": "passenger"
+ },
+ {
+  "id": "tpx-0175",
+  "name": "Engine Power 5W-20 MolyPlus",
+  "category": "passenger"
+ },
+ {
+  "id": "tpx-0190",
+  "name": "EV LC Battery",
+  "category": "coolant"
+ },
+ {
+  "id": "tpx-0191",
+  "name": "C11 Ready Mix -25°C",
+  "category": "coolant"
+ },
+ {
+  "id": "tpx-0194",
+  "name": "C12evo",
+  "category": "coolant"
+ },
+ {
+  "id": "tpx-0195",
+  "name": "C12evo concentrate",
+  "category": "coolant"
+ },
+ {
+  "id": "tpx-0196",
+  "name": "C12 Ready Mix -25°C",
+  "category": "coolant"
+ },
+ {
+  "id": "tpx-0198",
+  "name": "C12+ Ready Mix -25°C",
+  "category": "coolant"
+ },
+ {
+  "id": "tpx-0199",
+  "name": "C12+ Ready Mix -36°C",
+  "category": "coolant"
+ },
+ {
+  "id": "tpx-0200",
+  "name": "C12evo Ready Mix -25°C",
+  "category": "coolant"
+ },
+ {
+  "id": "tpx-0201",
+  "name": "C13 Ready Mix -25 °C",
+  "category": "coolant"
+ },
+ {
+  "id": "tpx-0202",
+  "name": "C13 Ready Mix -36 °C",
+  "category": "coolant"
+ },
+ {
+  "id": "tpx-0203",
+  "name": "Engine Power 5W-30 C3/DPF MolyPlus",
+  "category": "passenger"
+ }
+]
