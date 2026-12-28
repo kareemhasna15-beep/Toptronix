@@ -5,10 +5,10 @@
   "type": "module",
   "description": "TOPRONIX brand site and digital catalog",
   "scripts": {
-    "build": "node tools/build.mjs",
-    "draft": "node tools/build.mjs --draft",
-    "start": "node tools/serve.mjs",
-    "test": "node test/run-tests.mjs"
+    "build": "node source/tools/build.mjs",
+    "draft": "node source/tools/build.mjs --draft",
+    "start": "node source/tools/serve.mjs",
+    "test": "node source/test/run-tests.mjs"
   },
   "engines": {
     "node": ">=20"

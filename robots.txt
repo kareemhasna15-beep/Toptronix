@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kareemhasna15-beep.github.io/Toptronix/sitemap.xml
